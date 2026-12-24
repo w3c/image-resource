@@ -287,7 +287,7 @@
           </ol>
         </li>
         <li>Set |image|'s [=image resource/label=] to the result of [=deriving
-        the accessible name=].
+        the accessible name=] given |input| and |image|.
         </li>
         <li>Return |image|.
         </li>
@@ -342,7 +342,7 @@
           </ol>
         </li>
         <li>Set |image|["label"] to the result of [=deriving the accessible
-        name=].
+        name=] given |input| and |image|.
         </li>
         <li>Return |image|.
         </li>
@@ -395,11 +395,12 @@
       </h2>
       <p>
         The steps to <dfn data-lt="deriving the accessible name">derive the
-        accessible name</dfn> for an [=image resource=] |resource| are as
-        follows. It returns a [=string=].
+        accessible name</dfn>, given an {{ImageResource}} dictionary or JSON
+        object |input| and the [=image resource=] or [=ordered map=] |image|
+        being populated, are as follows. The algorithm returns a [=string=].
       </p>
       <ol>
-        <li>If |resource|["label"] is a [=string=], return |input|["label"].
+        <li>If |input|["label"] is a [=string=], return |input|["label"].
         </li>
         <li>Otherwise, if |image| provides an [=embedded accessible name=],
         return the [=embedded accessible name=].
